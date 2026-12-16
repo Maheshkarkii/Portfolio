@@ -1,113 +1,428 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import './Projects.css'
 
-const projects = [
+const PROJECTS = [
     {
-        id: 1,
-        title: 'Sentiment Analysis',
-        category: 'NLP / Python',
-        year: '2024',
-        description: 'Built a sentiment analysis application with a Python GUI that classifies text as positive, negative, or neutral. Uses NLP techniques and machine learning for accurate emotion detection.',
-        tags: ['Python', 'NLP', 'Tkinter', 'scikit-learn'],
-        link: 'https://github.com/Maheshkarkii?tab=repositories',
-        image: '/projects/sentiment-analysis.png',
-    },
-    {
-        id: 2,
-        title: 'Violence Detection & Alert',
-        category: 'Deep Learning / CV',
-        year: '2025',
-        description: 'Developed a violence detection and alert system using CNN for spatial feature extraction and LSTM for temporal sequence analysis on video feeds. Triggers real-time alerts for safety and surveillance applications.',
-        tags: ['CNN', 'LSTM', 'TensorFlow', 'OpenCV'],
-        link: 'https://violence-detection-cnn-lstm.vercel.app/',
-        image: '/projects/violence-detection.png',
-    },
-    {
-        id: 3,
-        title: 'Job Posting Data Analysis',
-        category: 'Data Analytics / BI',
-        year: '2024',
-        description: 'Analyzed large-scale job posting datasets to extract hiring trends, in-demand skills, salary patterns, and geographic insights. Built interactive dashboards and reports using Power BI.',
-        tags: ['Power BI', 'SQL', 'Data Analysis', 'EDA'],
-        link: 'https://github.com/Maheshkarkii?tab=repositories',
-        image: '/projects/job-analysis.png',
-    },
-    {
-        id: 4,
+        id: 'intelliml',
+        number: '01',
         title: 'IntelliML',
+        subtitle: 'End-to-End Automated Machine Learning Platform',
         category: 'AutoML / AI',
+        filterGroup: 'ML & AutoML',
         year: '2026',
-        description: 'Built IntelliML — an end-to-end automated data science workflow that handles data preprocessing, feature engineering, model selection, and evaluation with human-in-the-loop intelligence.',
-        tags: ['Python', 'FastAPI', 'Node.js', 'AutoML'],
-        link: 'https://github.com/Maheshkarkii?tab=repositories',
+        status: 'Featured',
+        featured: true,
+        description:
+            'An end-to-end automated data science platform with a FastAPI backend and Node.js frontend that streamlines data preprocessing, feature engineering, model selection, training, and evaluation.',
+        highlights: [
+            'Automated preprocessing, feature engineering, and cross-model benchmarking pipeline',
+            'Decoupled FastAPI ML engine paired with an interactive Node.js web interface',
+            'Human-in-the-loop workflow controls for inspecting metrics and guiding model selection',
+        ],
+        tags: ['Python', 'FastAPI', 'Node.js', 'AutoML', 'scikit-learn'],
+        liveUrl: null,
+        githubUrl: 'https://github.com/Maheshkarkii?tab=repositories',
+        displayUrl: 'github.com/Maheshkarkii',
         image: '/projects/intelliml.png',
     },
     {
-        id: 5,
+        id: 'nexus-rag',
+        number: '02',
         title: 'Nexus RAG',
+        subtitle: 'Context-Aware Document Intelligence & Q&A',
         category: 'Generative AI / RAG',
+        filterGroup: 'GenAI & RAG',
         year: '2025',
-        description: 'Developed Nexus RAG — an intelligent Retrieval-Augmented Generation system combining vector database search with LLM reasoning for real-time document search and context-aware Q&A.',
+        status: 'Live Demo',
+        featured: false,
+        description:
+            'An intelligent Retrieval-Augmented Generation assistant combining semantic vector search with LLM reasoning for real-time document retrieval and grounded Q&A.',
+        highlights: [
+            'Semantic chunking and vector database indexing for fast context retrieval',
+            'LangChain orchestration grounding LLM responses in source documents',
+            'Deployed live on Vercel for interactive document querying',
+        ],
         tags: ['RAG', 'LangChain', 'Vector DB', 'LLM', 'Python', 'Vercel'],
-        link: 'https://nexus-rag-mu.vercel.app/',
-        githubLink: 'https://github.com/Maheshkarkii/nexus-rag.git',
+        liveUrl: 'https://nexus-rag-mu.vercel.app/',
+        githubUrl: 'https://github.com/Maheshkarkii/nexus-rag.git',
+        displayUrl: 'nexus-rag-mu.vercel.app',
         image: '/projects/nexus-rag.png',
+    },
+    {
+        id: 'violence-detection',
+        number: '03',
+        title: 'Violence Detection & Alert',
+        subtitle: 'Real-Time Spatiotemporal Video Surveillance',
+        category: 'Deep Learning / CV',
+        filterGroup: 'Computer Vision',
+        year: '2025',
+        status: 'Live Demo',
+        featured: false,
+        description:
+            'A real-time surveillance and alert system using CNNs for spatial feature extraction and LSTMs for temporal sequence modeling across live video feeds.',
+        highlights: [
+            'Hybrid CNN + LSTM architecture capturing frame-level and temporal motion cues',
+            'Automated alert triggering when anomalous violent activity is detected',
+            'Web-accessible interface deployed on Vercel for demonstration',
+        ],
+        tags: ['CNN', 'LSTM', 'TensorFlow', 'OpenCV'],
+        liveUrl: 'https://violence-detection-cnn-lstm.vercel.app/',
+        githubUrl: 'https://github.com/Maheshkarkii?tab=repositories',
+        displayUrl: 'violence-detection-cnn-lstm.vercel.app',
+        image: '/projects/violence-detection.png',
+    },
+    {
+        id: 'job-analysis',
+        number: '04',
+        title: 'Job Posting Data Analysis',
+        subtitle: 'Hiring Trends & Market Intelligence Dashboard',
+        category: 'Data Analytics / BI',
+        filterGroup: 'NLP & Analytics',
+        year: '2024',
+        status: 'Case Study',
+        featured: false,
+        description:
+            'Large-scale analysis of job posting datasets to uncover hiring trends, in-demand technical skills, compensation patterns, and geographic demand via interactive Power BI dashboards.',
+        highlights: [
+            'SQL-driven cleaning and aggregation across multi-region job listings',
+            'Skill frequency and salary distribution breakdown by role seniority',
+            'Interactive Power BI reporting built for clear executive storytelling',
+        ],
+        tags: ['Power BI', 'SQL', 'Data Analysis', 'EDA'],
+        liveUrl: null,
+        githubUrl: 'https://github.com/Maheshkarkii?tab=repositories',
+        displayUrl: 'github.com/Maheshkarkii',
+        image: '/projects/job-analysis.png',
+    },
+    {
+        id: 'sentiment-analysis',
+        number: '05',
+        title: 'Sentiment Analysis',
+        subtitle: 'Desktop NLP Text Emotion Classifier',
+        category: 'NLP / Python',
+        filterGroup: 'NLP & Analytics',
+        year: '2024',
+        status: 'Open Source',
+        featured: false,
+        description:
+            'A Python desktop application with a Tkinter GUI that preprocesses text and classifies sentiment into positive, negative, or neutral categories using classical ML.',
+        highlights: [
+            'End-to-end NLP preprocessing pipeline with tokenization and vectorization',
+            'Trained scikit-learn classification model for fast real-time inference',
+            'Clean Tkinter desktop interface for instant text evaluation',
+        ],
+        tags: ['Python', 'NLP', 'Tkinter', 'scikit-learn'],
+        liveUrl: null,
+        githubUrl: 'https://github.com/Maheshkarkii?tab=repositories',
+        displayUrl: 'github.com/Maheshkarkii',
+        image: '/projects/sentiment-analysis.png',
     },
 ]
 
-function ProjectCard({ project }) {
-    const targetLink = project.link || 'https://github.com/Maheshkarkii?tab=repositories'
-    const displayUrl = project.title.toLowerCase().replace(/[^a-z0-9]/g, '') + '.app'
+const FILTER_TABS = ['All', 'GenAI & RAG', 'ML & AutoML', 'Computer Vision', 'NLP & Analytics']
+
+function ExternalArrowIcon() {
+    return (
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7" />
+            <polyline points="7 7 17 7 17 17" />
+        </svg>
+    )
+}
+
+function GitHubIcon() {
+    return (
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
+        </svg>
+    )
+}
+
+function ProjectCard({ project, isFeaturedLayout, onSelect }) {
+    const isLive = Boolean(project.liveUrl)
 
     return (
-        <a href={targetLink} target="_blank" rel="noopener noreferrer" className="projects__card-link" data-cursor="hover">
-            <article className="projects__card">
-                <div className="projects__card-header">
-                    <div className="projects__view-badge">
-                        <span>View Project</span>
-                        <svg className="projects__view-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                            <line x1="7" y1="17" x2="17" y2="7"></line>
-                            <polyline points="7 7 17 7 17 17"></polyline>
-                        </svg>
-                    </div>
-                </div>
-
+        <article
+            className={`projects__card ${isFeaturedLayout ? 'projects__card--featured' : ''}`}
+        >
+            {/* Visual Mockup */}
+            <div
+                className="projects__monitor-trigger"
+                onClick={() => onSelect(project)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault()
+                        onSelect(project)
+                    }
+                }}
+                aria-label={`Inspect ${project.title} details`}
+                data-cursor="hover"
+            >
                 <div className="projects__monitor-frame">
-                    <div className="projects__laptop-webcam"></div>
                     <div className="projects__laptop-topbar">
                         <div className="projects__laptop-dots">
-                            <span className="projects__laptop-dot projects__laptop-dot--red"></span>
-                            <span className="projects__laptop-dot projects__laptop-dot--yellow"></span>
-                            <span className="projects__laptop-dot projects__laptop-dot--green"></span>
+                            <span className="projects__laptop-dot projects__laptop-dot--red" />
+                            <span className="projects__laptop-dot projects__laptop-dot--yellow" />
+                            <span className="projects__laptop-dot projects__laptop-dot--green" />
                         </div>
-                        <div className="projects__laptop-url">{displayUrl}</div>
+                        <div className="projects__laptop-url">{project.displayUrl}</div>
+                        <span className="projects__laptop-index">{project.number}</span>
                     </div>
+
                     <div className="projects__laptop-screen">
-                        <img src={project.image} alt={project.title} className="projects__card-image" loading="lazy" />
+                        <img
+                            src={project.image}
+                            alt={`${project.title} preview`}
+                            className="projects__card-image"
+                            loading="lazy"
+                        />
                         <div className="projects__card-image-overlay" />
+                        <span className="projects__inspect-pill">
+                            Quick View
+                            <ExternalArrowIcon />
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            {/* Project Content */}
+            <div className="projects__card-body">
+                <div className="projects__card-meta">
+                    <div className="projects__card-meta-left">
+                        <span className="projects__card-category">{project.category}</span>
+                        <span className="projects__meta-sep" aria-hidden="true">·</span>
+                        <span className="projects__card-year">{project.year}</span>
+                    </div>
+                    <span className={`projects__status-badge ${isLive ? 'projects__status-badge--live' : ''}`}>
+                        {isLive && <span className="projects__live-dot" aria-hidden="true" />}
+                        {project.status}
+                    </span>
+                </div>
+
+                <h3 className="projects__card-title">
+                    <button
+                        type="button"
+                        className="projects__title-btn"
+                        onClick={() => onSelect(project)}
+                        data-cursor="hover"
+                    >
+                        {project.title}
+                    </button>
+                </h3>
+
+                {isFeaturedLayout && (
+                    <p className="projects__card-subtitle">{project.subtitle}</p>
+                )}
+
+                <p className="projects__card-desc">{project.description}</p>
+
+                {isFeaturedLayout && (
+                    <ul className="projects__highlights">
+                        {project.highlights.map((item) => (
+                            <li key={item} className="projects__highlight-item">
+                                {item}
+                            </li>
+                        ))}
+                    </ul>
+                )}
+
+                <div className="projects__card-footer">
+                    <div className="projects__card-tags">
+                        {project.tags.map((tag) => (
+                            <span key={tag} className="projects__tag">
+                                {tag}
+                            </span>
+                        ))}
+                    </div>
+
+                    <div className="projects__actions">
+                        {project.liveUrl && (
+                            <a
+                                href={project.liveUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="projects__action-btn projects__action-btn--primary"
+                                data-cursor="hover"
+                            >
+                                <span>Live Demo</span>
+                                <ExternalArrowIcon />
+                            </a>
+                        )}
+                        {project.githubUrl && (
+                            <a
+                                href={project.githubUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="projects__action-btn projects__action-btn--ghost"
+                                data-cursor="hover"
+                            >
+                                <GitHubIcon />
+                                <span>Source</span>
+                            </a>
+                        )}
+                        <button
+                            type="button"
+                            className="projects__action-btn projects__action-btn--text"
+                            onClick={() => onSelect(project)}
+                            data-cursor="hover"
+                        >
+                            Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </article>
+    )
+}
+
+function ProjectModal({ project, onClose }) {
+    useEffect(() => {
+        if (!project) return
+        const handleKeyDown = (e) => {
+            if (e.key === 'Escape') onClose()
+        }
+        const previousOverflow = document.body.style.overflow
+        document.body.style.overflow = 'hidden'
+        window.addEventListener('keydown', handleKeyDown)
+        return () => {
+            document.body.style.overflow = previousOverflow
+            window.removeEventListener('keydown', handleKeyDown)
+        }
+    }, [project, onClose])
+
+    if (!project) return null
+
+    const isLive = Boolean(project.liveUrl)
+
+    return (
+        <div
+            className="projects-modal__backdrop"
+            onClick={onClose}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="project-modal-title"
+        >
+            <div className="projects-modal__panel" onClick={(e) => e.stopPropagation()}>
+                <button
+                    type="button"
+                    className="projects-modal__close"
+                    onClick={onClose}
+                    aria-label="Close project details"
+                    data-cursor="hover"
+                >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+
+                <div className="projects-modal__preview">
+                    <div className="projects__laptop-topbar">
+                        <div className="projects__laptop-dots">
+                            <span className="projects__laptop-dot projects__laptop-dot--red" />
+                            <span className="projects__laptop-dot projects__laptop-dot--yellow" />
+                            <span className="projects__laptop-dot projects__laptop-dot--green" />
+                        </div>
+                        <div className="projects__laptop-url">{project.displayUrl}</div>
+                        <span className="projects__laptop-index">{project.number}</span>
+                    </div>
+                    <div className="projects-modal__image-wrap">
+                        <img src={project.image} alt={`${project.title} screenshot`} className="projects-modal__image" />
                     </div>
                 </div>
 
-                <div className="projects__card-info">
+                <div className="projects-modal__content">
                     <div className="projects__card-meta">
-                        <span className="projects__card-category">{project.category}</span>
-                        <span className="projects__card-year">{project.year}</span>
+                        <div className="projects__card-meta-left">
+                            <span className="projects__card-category">{project.category}</span>
+                            <span className="projects__meta-sep" aria-hidden="true">·</span>
+                            <span className="projects__card-year">{project.year}</span>
+                        </div>
+                        <span className={`projects__status-badge ${isLive ? 'projects__status-badge--live' : ''}`}>
+                            {isLive && <span className="projects__live-dot" aria-hidden="true" />}
+                            {project.status}
+                        </span>
                     </div>
-                    <h3 className="projects__card-title">{project.title}</h3>
-                    <p className="projects__card-desc">{project.description}</p>
-                    <div className="projects__card-tags">
-                        {project.tags.map((tag) => (
-                            <span key={tag} className="projects__tag">{tag}</span>
-                        ))}
+
+                    <h3 id="project-modal-title" className="projects-modal__title">{project.title}</h3>
+                    <p className="projects-modal__subtitle">{project.subtitle}</p>
+                    <p className="projects-modal__desc">{project.description}</p>
+
+                    <div className="projects-modal__section">
+                        <h4 className="projects-modal__section-label">Key Highlights</h4>
+                        <ul className="projects__highlights">
+                            {project.highlights.map((item) => (
+                                <li key={item} className="projects__highlight-item">
+                                    {item}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    <div className="projects-modal__section">
+                        <h4 className="projects-modal__section-label">Tech Stack</h4>
+                        <div className="projects__card-tags">
+                            {project.tags.map((tag) => (
+                                <span key={tag} className="projects__tag">
+                                    {tag}
+                                </span>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div className="projects-modal__actions">
+                        {project.liveUrl && (
+                            <a
+                                href={project.liveUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="projects__action-btn projects__action-btn--primary"
+                                data-cursor="hover"
+                            >
+                                <span>Open Live App</span>
+                                <ExternalArrowIcon />
+                            </a>
+                        )}
+                        {project.githubUrl && (
+                            <a
+                                href={project.githubUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="projects__action-btn projects__action-btn--ghost"
+                                data-cursor="hover"
+                            >
+                                <GitHubIcon />
+                                <span>View Repository</span>
+                            </a>
+                        )}
                     </div>
                 </div>
-            </article>
-        </a>
+            </div>
+        </div>
     )
 }
 
 function Projects() {
     const sectionRef = useRef(null)
+    const [activeFilter, setActiveFilter] = useState('All')
+    const [selectedProject, setSelectedProject] = useState(null)
+
+    const counts = useMemo(() => {
+        const map = { All: PROJECTS.length }
+        for (const tab of FILTER_TABS) {
+            if (tab !== 'All') {
+                map[tab] = PROJECTS.filter((p) => p.filterGroup === tab).length
+            }
+        }
+        return map
+    }, [])
+
+    const filteredProjects = useMemo(() => {
+        if (activeFilter === 'All') return PROJECTS
+        return PROJECTS.filter((p) => p.filterGroup === activeFilter)
+    }, [activeFilter])
 
     useEffect(() => {
         const observer = new IntersectionObserver(
@@ -126,18 +441,66 @@ function Projects() {
     return (
         <section className="projects" ref={sectionRef} id="03">
             <div className="projects__header animate-in">
-                <h2 className="projects__heading"><span className="projects__number">03 —</span> Projects</h2>
+                <h2 className="projects__heading">
+                    <span className="projects__number">03 —</span> Selected Works
+                </h2>
                 <p className="projects__intro">
-                    A selection of projects showcasing my work in AI, machine learning,
-                    data science, and real-world intelligent applications.
+                    Production-minded systems across generative AI, automated machine learning,
+                    computer vision, and data analytics.
                 </p>
             </div>
 
+            {/* Category Filter Bar */}
+            <div className="projects__toolbar animate-in" role="tablist" aria-label="Filter projects by domain">
+                <div className="projects__filters">
+                    {FILTER_TABS.map((tab) => {
+                        const isActive = activeFilter === tab
+                        return (
+                            <button
+                                key={tab}
+                                type="button"
+                                role="tab"
+                                aria-selected={isActive}
+                                className={`projects__filter-btn ${isActive ? 'projects__filter-btn--active' : ''}`}
+                                onClick={() => setActiveFilter(tab)}
+                                data-cursor="hover"
+                            >
+                                <span>{tab}</span>
+                                <span className="projects__filter-count">{counts[tab]}</span>
+                            </button>
+                        )
+                    })}
+                </div>
+            </div>
+
+            {/* Projects Grid */}
             <div className="projects__grid">
-                {projects.map((project) => (
-                    <ProjectCard key={project.id} project={project} />
+                {filteredProjects.map((project, index) => (
+                    <ProjectCard
+                        key={project.id}
+                        project={project}
+                        isFeaturedLayout={activeFilter === 'All' && index === 0}
+                        onSelect={setSelectedProject}
+                    />
                 ))}
             </div>
+
+            {/* GitHub Archive CTA */}
+            <div className="projects__archive-cta animate-in">
+                <a
+                    href="https://github.com/Maheshkarkii?tab=repositories"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="projects__archive-link"
+                    data-cursor="hover"
+                >
+                    <GitHubIcon />
+                    <span>Explore all repositories on GitHub</span>
+                    <ExternalArrowIcon />
+                </a>
+            </div>
+
+            <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
         </section>
     )
 }
