@@ -1,16 +1,30 @@
-# React + Vite
+# Mahesh Karki · Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+My personal site brings together my AI and data science projects, technical skills and experience. Built with React, Vite and CSS.
 
-Currently, two official plugins are available:
+## Explore the projects
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- [Neyora](https://github.com/Maheshkarkii/Neyora) translates text and speech between English and Nepali.
+- [Nexus RAG](https://github.com/Maheshkarkii/nexus-rag) searches across documents and returns answers with citations.
+- [Video classification](https://github.com/Maheshkarkii/violence-detection-cnn-lstm) combines convolutional and recurrent networks to analyze video clips.
 
-## React Compiler
+## Run locally
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Use a Node.js version supported by Vite 7 and npm.
 
-## Expanding the ESLint configuration
+```sh
+git clone https://github.com/Maheshkarkii/Portfolio.git
+cd Portfolio
+npm ci
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Open the local URL printed by Vite. Edit [the hero](src/components/Hero.jsx) to change the introduction or [the projects section](src/components/Projects.jsx) to update the project cards.
+
+## Check and preview
+
+| Command | Purpose |
+| --- | --- |
+| `npm run lint` | Check the source with ESLint |
+| `npm run build` | Generate the production site in `dist/` |
+| `npm run preview` | Serve the production build locally |
