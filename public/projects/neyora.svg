@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <title>Neyora — English and Nepali speech translation</title>
+  <defs>
+    <linearGradient id="sky" x2="1" y2="1">
+      <stop stop-color="#10243e"/><stop offset="1" stop-color="#194955"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h960v540H0z"/>
+  <path fill="#366674" opacity=".45" d="m0 345 167-106 106 99 160-85 170 106 173-139 184 135v185H0z"/>
+  <path fill="#112f43" d="m0 391 147-69 208 89 230-75 90 23 122-59 163 102v138H0z"/>
+  <g font-family="Arial,sans-serif" text-anchor="middle" fill="#f5f8f6">
+    <text x="480" y="143" font-size="78" font-weight="bold" letter-spacing="-3">Neyora</text>
+    <text x="480" y="196" font-size="21" letter-spacing="5" fill="#9fe6da">SPEECH TRANSLATION</text>
+    <rect x="132" y="256" width="290" height="119" rx="24" fill="#f5f8f6"/>
+    <rect x="538" y="256" width="290" height="119" rx="24" fill="#91e3cf"/>
+    <g fill="#112f43" font-size="42">
+      <text x="277" y="331">Hello</text>
+      <text x="683" y="331" font-family="Nirmala UI, Noto Sans Devanagari, sans-serif">नमस्ते</text>
+    </g>
+  </g>
+  <path d="M448 302h64l-13-13m13 40h-64l13 13" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path stroke="#91e3cf" stroke-width="6" stroke-linecap="round" d="M384 445v6m16-13v20m16-32v44m16-34v24m16-17v10m16-25v40m16-54v68m16-48v28m16-22v16m16-29v42m16-36v30m16-24v18m16-12v6"/>
+</svg>

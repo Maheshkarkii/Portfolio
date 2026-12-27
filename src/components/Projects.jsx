@@ -3,8 +3,31 @@ import './Projects.css'
 
 const PROJECTS = [
     {
-        id: 'intelliml',
+        id: 'neyora',
         number: '01',
+        title: 'Neyora',
+        subtitle: 'English ↔ Nepali text and speech translation',
+        category: 'AI Translation / Speech',
+        filterGroup: 'NLP & Analytics',
+        year: '2026',
+        status: 'Local Demo',
+        featured: true,
+        description:
+            'Type or record a message in English or Nepali, translate it, and listen to the result. Neyora runs speech recognition and translation locally on a CPU.',
+        highlights: [
+            'Translates in both directions with IndicTrans2',
+            'Transcribes recordings with faster-whisper and reads Nepali aloud with Piper',
+            'Saves translation history in SQLite without storing audio',
+        ],
+        tags: ['IndicTrans2', 'faster-whisper', 'FastAPI', 'Next.js'],
+        liveUrl: null,
+        githubUrl: 'https://github.com/Maheshkarkii/Neyora',
+        displayUrl: 'github.com/Maheshkarkii/Neyora',
+        image: '/projects/neyora.svg',
+    },
+    {
+        id: 'intelliml',
+        number: '02',
         title: 'IntelliML',
         subtitle: 'End-to-End Automated Machine Learning Platform',
         category: 'AutoML / AI',
@@ -27,7 +50,7 @@ const PROJECTS = [
     },
     {
         id: 'nexus-rag',
-        number: '02',
+        number: '03',
         title: 'Nexus RAG',
         subtitle: 'Context-Aware Document Intelligence & Q&A',
         category: 'Generative AI / RAG',
@@ -50,7 +73,7 @@ const PROJECTS = [
     },
     {
         id: 'violence-detection',
-        number: '03',
+        number: '04',
         title: 'Violence Detection & Alert',
         subtitle: 'Real-Time Spatiotemporal Video Surveillance',
         category: 'Deep Learning / CV',
@@ -73,7 +96,7 @@ const PROJECTS = [
     },
     {
         id: 'job-analysis',
-        number: '04',
+        number: '05',
         title: 'Job Posting Data Analysis',
         subtitle: 'Hiring Trends & Market Intelligence Dashboard',
         category: 'Data Analytics / BI',
@@ -96,7 +119,7 @@ const PROJECTS = [
     },
     {
         id: 'sentiment-analysis',
-        number: '05',
+        number: '06',
         title: 'Sentiment Analysis',
         subtitle: 'Desktop NLP Text Emotion Classifier',
         category: 'NLP / Python',
@@ -329,7 +352,7 @@ function ProjectModal({ project, onClose }) {
                         <span className="projects__laptop-index">{project.number}</span>
                     </div>
                     <div className="projects-modal__image-wrap">
-                        <img src={project.image} alt={`${project.title} screenshot`} className="projects-modal__image" />
+                        <img src={project.image} alt={`${project.title} preview`} className="projects-modal__image" />
                     </div>
                 </div>
 
@@ -475,11 +498,11 @@ function Projects() {
 
             {/* Projects Grid */}
             <div className="projects__grid">
-                {filteredProjects.map((project, index) => (
+                {filteredProjects.map((project) => (
                     <ProjectCard
                         key={project.id}
                         project={project}
-                        isFeaturedLayout={activeFilter === 'All' && index === 0}
+                        isFeaturedLayout={activeFilter === 'All' && project.featured}
                         onSelect={setSelectedProject}
                     />
                 ))}
