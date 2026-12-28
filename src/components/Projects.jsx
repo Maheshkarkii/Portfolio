@@ -86,7 +86,7 @@ const PROJECTS = [
         highlights: [
             'Hybrid CNN + LSTM architecture capturing frame-level and temporal motion cues',
             'Automated alert triggering when anomalous violent activity is detected',
-            'Web-accessible interface deployed on Vercel for demonstration',
+            'Web-accessible interface deployed on Render for demonstration',
         ],
         tags: ['CNN', 'LSTM', 'TensorFlow', 'OpenCV'],
         liveUrl: 'https://violence-review-demo-83v5.onrender.com',
