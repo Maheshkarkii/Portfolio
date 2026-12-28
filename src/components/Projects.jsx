@@ -26,8 +26,30 @@ const PROJECTS = [
         image: '/projects/neyora.svg',
     },
     {
-        id: 'intelliml',
+        id: 'ai-pulse',
         number: '02',
+        title: 'AI Pulse Newsroom',
+        subtitle: 'AI news research and editorial review for X',
+        category: 'Generative AI / Automation',
+        filterGroup: 'GenAI & RAG',
+        year: '2026',
+        status: 'Local Demo',
+        featured: true,
+        description:
+            'I built a Python newsroom that researches AI news, compares sources and drafts up to three posts a day for X. A local SQLite dashboard tracks approvals and sends edited drafts back for review.',
+        highlights: [
+            'Uses separate Codex sessions for research and editing',
+            'Links each draft to its sources for review before posting',
+            'Tests the publishing workflow with simulated X responses',
+        ],
+        tags: ['Python', 'Codex CLI', 'SQLite', 'OAuth 2.0'],
+        video: '/projects/ai-pulse.mp4',
+        displayUrl: 'AI Pulse · 16-second walkthrough',
+        image: '/projects/ai-pulse.png',
+    },
+    {
+        id: 'intelliml',
+        number: '03',
         title: 'IntelliML',
         subtitle: 'End-to-End Automated Machine Learning Platform',
         category: 'AutoML / AI',
@@ -50,7 +72,7 @@ const PROJECTS = [
     },
     {
         id: 'nexus-rag',
-        number: '03',
+        number: '04',
         title: 'Nexus RAG',
         subtitle: 'Context-Aware Document Intelligence & Q&A',
         category: 'Generative AI / RAG',
@@ -73,7 +95,7 @@ const PROJECTS = [
     },
     {
         id: 'violence-detection',
-        number: '04',
+        number: '05',
         title: 'Violence Detection & Alert',
         subtitle: 'Real-Time Spatiotemporal Video Surveillance',
         category: 'Deep Learning / CV',
@@ -96,7 +118,7 @@ const PROJECTS = [
     },
     {
         id: 'job-analysis',
-        number: '05',
+        number: '06',
         title: 'Job Posting Data Analysis',
         subtitle: 'Hiring Trends & Market Intelligence Dashboard',
         category: 'Data Analytics / BI',
@@ -119,7 +141,7 @@ const PROJECTS = [
     },
     {
         id: 'sentiment-analysis',
-        number: '06',
+        number: '07',
         title: 'Sentiment Analysis',
         subtitle: 'Desktop NLP Text Emotion Classifier',
         category: 'NLP / Python',
@@ -291,7 +313,7 @@ function ProjectCard({ project, isFeaturedLayout, onSelect }) {
                             onClick={() => onSelect(project)}
                             data-cursor="hover"
                         >
-                            Details
+                            {project.video ? 'Watch demo' : 'Details'}
                         </button>
                     </div>
                 </div>
@@ -352,7 +374,12 @@ function ProjectModal({ project, onClose }) {
                         <span className="projects__laptop-index">{project.number}</span>
                     </div>
                     <div className="projects-modal__image-wrap">
-                        <img src={project.image} alt={`${project.title} preview`} className="projects-modal__image" />
+                        {project.video ? (
+                            <video controls playsInline preload="metadata" poster={project.image}
+                                src={project.video} aria-label={`${project.title} silent walkthrough`} />
+                        ) : (
+                            <img src={project.image} alt={`${project.title} preview`} className="projects-modal__image" />
+                        )}
                     </div>
                 </div>
 
@@ -430,7 +457,17 @@ function ProjectModal({ project, onClose }) {
 function Projects() {
     const sectionRef = useRef(null)
     const [activeFilter, setActiveFilter] = useState('All')
-    const [selectedProject, setSelectedProject] = useState(null)
+    const [selectedProject, setSelectedProject] = useState(() =>
+        PROJECTS.find(p => p.video && window.location.hash === '#' + p.id) ?? null
+    )
+
+    function closeProject() {
+        if (selectedProject?.video && window.location.hash === '#' + selectedProject.id) {
+            window.history.replaceState(null, '', window.location.pathname + window.location.search + '#03')
+            sectionRef.current?.scrollIntoView()
+        }
+        setSelectedProject(null)
+    }
 
     const counts = useMemo(() => {
         const map = { All: PROJECTS.length }
@@ -523,7 +560,7 @@ function Projects() {
                 </a>
             </div>
 
-            <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+            <ProjectModal project={selectedProject} onClose={closeProject} />
         </section>
     )
 }

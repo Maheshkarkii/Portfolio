@@ -687,6 +687,13 @@
     background: #09090d;
 }
 
+.projects-modal__image-wrap video {
+    display: block;
+    width: 100%;
+    max-height: 320px;
+    object-fit: contain;
+}
+
 .projects-modal__image {
     width: 100%;
     height: auto;

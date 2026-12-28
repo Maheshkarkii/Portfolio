@@ -45,7 +45,7 @@ const knowledge = [
     },
     {
         keys: ['contact', 'reach', 'email', 'connect', 'hire', 'collaborate', 'talk'],
-        answer: "You can connect with Mahesh through:\n• LinkedIn: linkedin.com/in/mahesh-karki-078a08236\n• GitHub: github.com/Maheshkarkii\nOr scroll down and click the 'Let's Talk' button in the footer!"
+        answer: "You can connect with Mahesh through:\n• LinkedIn: linkedin.com/in/mahesh-karkii\n• GitHub: github.com/Maheshkarkii\nOr scroll down and click the 'Let's Talk' button in the footer!"
     },
     {
         keys: ['python', 'programming', 'code', 'coding'],

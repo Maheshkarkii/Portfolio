@@ -73,7 +73,7 @@ function CommandPalette() {
             // Placeholder — update with real CV link
             window.open('/Mahesh_Karki_CV.pdf', '_blank')
         } else if (cmd.action === 'open-linkedin') {
-            window.open('https://www.linkedin.com/in/mahesh-karki-078a08236/', '_blank')
+            window.open('https://www.linkedin.com/in/mahesh-karkii/', '_blank')
         } else if (cmd.action === 'open-github') {
             window.open('https://github.com/Maheshkarkii', '_blank')
         } else if (cmd.action === 'typing-game') {

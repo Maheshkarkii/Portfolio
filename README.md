@@ -4,6 +4,8 @@ My personal site brings together my AI and data science projects, technical skil
 
 ## Explore the projects
 
+- [AI Pulse Newsroom](https://portfolio-iota-ochre-829aifyaa4.vercel.app/#ai-pulse) researches AI news and prepares source-linked drafts for review. Watch the 16-second walkthrough with fictional data.
+
 - [Neyora](https://github.com/Maheshkarkii/Neyora) translates text and speech between English and Nepali.
 - [Nexus RAG](https://github.com/Maheshkarkii/nexus-rag) searches across documents and returns answers with citations.
 - [Video classification](https://github.com/Maheshkarkii/violence-detection-cnn-lstm) combines convolutional and recurrent networks to analyze video clips.
