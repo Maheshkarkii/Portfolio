@@ -60,13 +60,14 @@ const PROJECTS = [
         status: 'Featured',
         featured: true,
         description:
-            'An end-to-end automated data science platform with a FastAPI backend and Node.js frontend that streamlines data preprocessing, feature engineering, model selection, training, and evaluation.',
+            'A team capstone building an end-to-end automated data science platform with a FastAPI backend and Node.js frontend that streamlines data preprocessing, feature engineering, model selection, training, and evaluation. I co-authored the accompanying research paper, published in IJIRTM (April 2026), with Anil Paneru, Rahul Mishra, and Ritika.',
         highlights: [
             'Automated preprocessing, feature engineering, and cross-model benchmarking pipeline',
             'Decoupled FastAPI ML engine paired with an interactive Node.js web interface',
             'Human-in-the-loop workflow controls for inspecting metrics and guiding model selection',
         ],
         tags: ['Python', 'FastAPI', 'Node.js', 'AutoML', 'scikit-learn'],
+        paperUrl: 'https://www.ijirtm.com/UploadContaint/finalPaper/IJIRTMSI-10-02-2018.pdf#page=1',
         liveUrl: null,
         githubUrl: 'https://github.com/Maheshkarkii?tab=repositories',
         displayUrl: 'github.com/Maheshkarkii',
@@ -303,6 +304,18 @@ function ProjectCard({ project, isFeaturedLayout, onSelect }) {
                                 <ExternalArrowIcon />
                             </a>
                         )}
+                        {project.paperUrl && (
+                            <a
+                                href={project.paperUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="projects__action-btn projects__action-btn--primary"
+                                data-cursor="hover"
+                            >
+                                <span>Research Paper (2026)</span>
+                                <ExternalArrowIcon />
+                            </a>
+                        )}
                         {project.githubUrl && (
                             <a
                                 href={project.githubUrl}
@@ -440,6 +453,18 @@ function ProjectModal({ project, onClose }) {
                                 data-cursor="hover"
                             >
                                 <span>Open Live App</span>
+                                <ExternalArrowIcon />
+                            </a>
+                        )}
+                        {project.paperUrl && (
+                            <a
+                                href={project.paperUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="projects__action-btn projects__action-btn--primary"
+                                data-cursor="hover"
+                            >
+                                <span>Research Paper (2026)</span>
                                 <ExternalArrowIcon />
                             </a>
                         )}
