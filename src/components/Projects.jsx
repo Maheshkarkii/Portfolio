@@ -24,6 +24,7 @@ const PROJECTS = [
         githubUrl: 'https://github.com/Maheshkarkii/Neyora',
         displayUrl: 'github.com/Maheshkarkii/Neyora',
         image: '/projects/neyora.svg',
+        imageWidth: 960, imageHeight: 540,
     },
     {
         id: 'ai-pulse',
@@ -46,6 +47,7 @@ const PROJECTS = [
         video: '/projects/ai-pulse.mp4',
         displayUrl: 'AI Pulse · 16-second walkthrough',
         image: '/projects/ai-pulse.png',
+        imageWidth: 1440, imageHeight: 960,
     },
     {
         id: 'intelliml',
@@ -69,6 +71,7 @@ const PROJECTS = [
         githubUrl: 'https://github.com/Maheshkarkii?tab=repositories',
         displayUrl: 'github.com/Maheshkarkii',
         image: '/projects/intelliml.png',
+        imageWidth: 1024, imageHeight: 474,
     },
     {
         id: 'nexus-rag',
@@ -92,6 +95,7 @@ const PROJECTS = [
         githubUrl: 'https://github.com/Maheshkarkii/nexus-rag.git',
         displayUrl: 'nexus-rag-mu.vercel.app',
         image: '/projects/nexus-rag.png',
+        imageWidth: 1024, imageHeight: 473,
     },
     {
         id: 'violence-detection',
@@ -115,6 +119,7 @@ const PROJECTS = [
         githubUrl: 'https://github.com/Maheshkarkii?tab=repositories',
         displayUrl: 'violence-review-demo-83v5.onrender.com',
         image: '/projects/violence-detection.png',
+        imageWidth: 1024, imageHeight: 478,
     },
     {
         id: 'job-analysis',
@@ -138,6 +143,7 @@ const PROJECTS = [
         githubUrl: 'https://github.com/Maheshkarkii?tab=repositories',
         displayUrl: 'github.com/Maheshkarkii',
         image: '/projects/job-analysis.png',
+        imageWidth: 1024, imageHeight: 1024,
     },
     {
         id: 'sentiment-analysis',
@@ -161,6 +167,7 @@ const PROJECTS = [
         githubUrl: 'https://github.com/Maheshkarkii?tab=repositories',
         displayUrl: 'github.com/Maheshkarkii',
         image: '/projects/sentiment-analysis.png',
+        imageWidth: 1024, imageHeight: 1024,
     },
 ]
 
@@ -214,6 +221,10 @@ function ProjectCard({ project, isFeaturedLayout, onSelect }) {
                         </div>
                         <div className="projects__laptop-url">{project.displayUrl}</div>
                         <span className="projects__laptop-index">{project.number}</span>
+                        <span className="projects__inspect-pill">
+                            Quick View
+                            <ExternalArrowIcon />
+                        </span>
                     </div>
 
                     <div className="projects__laptop-screen">
@@ -221,13 +232,10 @@ function ProjectCard({ project, isFeaturedLayout, onSelect }) {
                             src={project.image}
                             alt={`${project.title} preview`}
                             className="projects__card-image"
+                            width={project.imageWidth}
+                            height={project.imageHeight}
                             loading="lazy"
                         />
-                        <div className="projects__card-image-overlay" />
-                        <span className="projects__inspect-pill">
-                            Quick View
-                            <ExternalArrowIcon />
-                        </span>
                     </div>
                 </div>
             </div>

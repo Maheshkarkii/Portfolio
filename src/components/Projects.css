@@ -109,7 +109,7 @@
 /* ─── Grid ─── */
 .projects__grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
     max-width: 960px;
     margin: 0 auto;
@@ -155,7 +155,7 @@
 .projects__card--featured {
     grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: 1.08fr 1fr;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
     gap: 2rem;
     align-items: stretch;
     padding: 1.75rem;
@@ -163,15 +163,6 @@
 
 .projects__card--featured .projects__monitor-frame {
     margin-bottom: 0;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-}
-
-.projects__card--featured .projects__laptop-screen {
-    flex: 1;
-    min-height: 250px;
-    height: auto;
 }
 
 .projects__card--featured .projects__card-title {
@@ -180,6 +171,9 @@
 
 /* ─── Monitor Frame Display Mockup ─── */
 .projects__monitor-trigger {
+    align-self: center;
+    width: 100%;
+    min-width: 0;
     cursor: pointer;
     outline: none;
 }
@@ -218,6 +212,7 @@
 
 /* Browser Topbar */
 .projects__laptop-topbar {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -273,41 +268,25 @@
 .projects__laptop-screen {
     position: relative;
     width: 100%;
-    height: 200px;
     overflow: hidden;
     background: #09090d;
     border-radius: 0 0 4px 4px;
 }
 
-.projects__card-image {
+.projects__card-image,
+.projects-modal__image {
+    display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top left;
-    filter: brightness(0.95) contrast(1.02);
-    transition: transform 0.6s var(--ease-out-expo), filter 0.4s ease;
-}
-
-.projects__card-image-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.35) 100%);
-    pointer-events: none;
-}
-
-.projects__card:hover .projects__card-image {
-    transform: scale(1.035);
-    filter: brightness(1.02) contrast(1.05);
+    height: auto;
 }
 
 .projects__inspect-pill {
     position: absolute;
-    right: 0.7rem;
-    bottom: 0.7rem;
+    right: 0.25rem;
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    padding: 0.32rem 0.7rem;
+    padding: 0.15rem 0.5rem;
     border-radius: 999px;
     background: rgba(17, 17, 16, 0.82);
     backdrop-filter: blur(8px);
@@ -317,7 +296,7 @@
     font-size: 0.65rem;
     letter-spacing: 0.4px;
     opacity: 0;
-    transform: translateY(4px);
+    transform: translateX(3px);
     transition: opacity 0.25s ease, transform 0.25s var(--ease-out-expo);
     pointer-events: none;
 }
@@ -681,7 +660,6 @@
 
 .projects-modal__image-wrap {
     width: 100%;
-    max-height: 320px;
     overflow: hidden;
     border-radius: 0 0 4px 4px;
     background: #09090d;
@@ -692,13 +670,6 @@
     width: 100%;
     max-height: 320px;
     object-fit: contain;
-}
-
-.projects-modal__image {
-    width: 100%;
-    height: auto;
-    object-fit: cover;
-    object-position: top left;
 }
 
 .projects-modal__title {
@@ -765,12 +736,8 @@
 /* ─── Responsive ─── */
 @media (max-width: 820px) {
     .projects__card--featured {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 1.25rem;
-    }
-
-    .projects__card--featured .projects__laptop-screen {
-        min-height: 200px;
     }
 }
 
@@ -784,7 +751,7 @@
     }
 
     .projects__grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .projects-modal__panel {
